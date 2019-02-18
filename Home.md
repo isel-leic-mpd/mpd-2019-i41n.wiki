@@ -1,7 +1,7 @@
 # AVE LI41D 2º Semestre de 2018/2019
 
-* [Sumários](Sumários)
-* [Avaliação](Avaliação)
+* [Sumários](Sumarios)
+* [Avaliação](Avaliacao)
 * [TPC](TPC)
 
 ## Bibliografia
