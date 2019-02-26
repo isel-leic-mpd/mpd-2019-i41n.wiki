@@ -1,7 +1,8 @@
 **Aulas**:
 * _19-02-2019_ - [Aula 01 - Apresentação e Padrões de Desenho](#aula-01)
 * _21-02-2019_ - [Aula 02 - PD Decorator, try-with-resources, AutoCloseable](#aula-02)
-
+* _26-02-2019_ - [Aula 03 - PD Strategy e Injecção de Dependências](#aula-03)
+* _26-02-2019_ - [Aula 04 - PD Template Method; Queries naif](#aula-04)
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
@@ -39,7 +40,7 @@ _19-02-2019_
 * Atenção ao **Número crescente de bibliotecas com APIs assíncronas**.
 * Promover a **concorrência** sem a programação explícita com _threads_ (aspectos internos tratados em Programação Concorrente)
 
-## <a name="aula-01">PD Decorator, try-with-resources, AutoCloseable</a>
+## <a name="aula-02">PD Decorator, try-with-resources, AutoCloseable</a>
 _21-02-2019_
 
 * Aplicações com fonte de dados, e.g. Base de Dados, ficheiros, Web API, ou outra.
@@ -63,3 +64,39 @@ _21-02-2019_
 * Implementação da versão 1 do método `pastWeather()`
 * Implementação da versão 2 do método `pastWeather(lat, log, from, to)`
 * Criação de teste unitário baseado em `Junit`
+
+
+## <a name="aula-03">Aula 03 - PD Strategy e Injecção de Dependências</a>
+_26-02-20019_
+
+* Refactor da classe `WeatherWebApi` colocando em `HttpRequest` a parte do pedido HTTP.
+* Implementação de um `MockRequest` que simula o pedido HTTP lendo de um ficheiro.
+* Interface `Request` como base de `MockRequest` e `HttpRequest`.
+* Padrão de Desenho **Strategy** -- Cada estratégia concreta fornece uma implementação de `Request`.
+* **Injecção de Dependência** via construtor.
+* _Code Coverage_
+* Divisão entre Domínio e código utilitário: `org.isel.mpd.weather` e `org.isel.mpd.util`.
+
+## <a name="aula-04">Aula 04 - PD Template Method; Queries naif</a>
+_26-02-20019_
+
+* Eliminação de código repetido entre os métodos `getLines()` de `HttpRequest` e `MockRequest`
+* _Refactoring_ com aplicação do padrão de desenho **Template Method**:
+  * Nova classe `AbstractRequest` com método `getLines()` -- **método template** com o esqueleto do algoritmo comum a todas as políticas de obtenção de `InputStream`;
+  * Duas especializações que implementam o método abstracto `getStream()` com a parte variável do algoritmo -- **método gancho** -- obtendo o `InputStream` a partir de um `URL` ou de um ficheiro.
+
+***
+
+* Execução de queries sobre o histórico do tempo em Fevereiro de 2019:
+   1.	Filtrar os dias em que esteve sol (`weatherDesc` igual a `”Sunny”` ): `List<WeatherInfo> filterSunnyDays (List <WeatherInfo> src)`
+   2.	**Parametrizar o valor** da descrição a comparar com `weatherDesc`: ` List<WeatherInfo> filterByDesc(List<WeatherInfo> src, String desc)`
+   3.	Abstracção sobre o critério de pesquisa através de uma interface -- `WeatherPredicate`: `List<WeatherInfo> filter(List<WeatherInfo> src, WeatherPredicate pred)`
+* Distinção entre parametrização de **valor** vs **comportamento**
+* Introdução à técnica de **Behavior Parameterization**
+* **Comportamento** parametrizado através de uma função.
+* Um **Tipo Função** = Interface com 1 método (_Interface Funcional_)
+* Introdução às **Expressões Lambda** como representação de **métodos anónimos**:
+   * Tal como uma _inner classe anónima_ resulta na criação de uma nova classe com um nome atribuído pelo compilador.
+   * Uma **expressão lambda** resulta na criação de um novo método com um nome atribuído pelo compilador (**método anónimo**)
+* A utilização de **expressões lambda** evidencia a **parametrização de comportamento** onde é visível a passagem explícita de **código por parâmetro**.
+
