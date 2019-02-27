@@ -69,7 +69,7 @@ _21-02-2019_
 ## <a name="aula-03">Aula 03 - PD Strategy e Injecção de Dependências</a>
 _26-02-20019_
 
-* Refactor da classe `WeatherWebApi` colocando em `HttpRequest` a parte do pedido HTTP.
+* Refactor da classe `WeatherWebApi` colocando em `HttpRequest` a concretização do pedido HTTP.
 * Implementação de um `MockRequest` que simula o pedido HTTP lendo de um ficheiro.
 * Interface `Request` como base de `MockRequest` e `HttpRequest`.
 * Padrão de Desenho **Strategy** -- Cada estratégia concreta fornece uma implementação de `Request`.
@@ -83,7 +83,7 @@ _26-02-20019_
 * Eliminação de código repetido entre os métodos `getLines()` de `HttpRequest` e `MockRequest`
 * _Refactoring_ com aplicação do padrão de desenho **Template Method**:
   * Nova classe `AbstractRequest` com método `getLines()` -- **método template** com o esqueleto do algoritmo comum a todas as políticas de obtenção de `InputStream`;
-  * Duas especializações que implementam o método abstracto `getStream()` com a parte variável do algoritmo -- **método gancho** -- obtendo o `InputStream` a partir de um `URL` ou de um ficheiro.
+  * Duas especializações que implementam o método abstracto `openStream()` com a parte variável do algoritmo -- **método gancho** -- obtendo o `InputStream` a partir de um `URL` ou de um ficheiro.
 
 ***
 
