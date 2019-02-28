@@ -2,7 +2,7 @@
 * _19-02-2019_ - [Aula 01 - Apresentação e Padrões de Desenho](#aula-01)
 * _21-02-2019_ - [Aula 02 - PD Decorator, try-with-resources, AutoCloseable](#aula-02)
 * _26-02-2019_ - [Aula 03 - PD Strategy e Injecção de Dependências](#aula-03)
-* _26-02-2019_ - [Aula 04 - PD Template Method; Queries naif](#aula-04)
+* _26-02-2019_ - [Aula 04 - PD Template Method; Queries naif; _Behavior Parameterization_ (Cap 2 -- Modern Java in Action)](#aula-04)
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
@@ -77,7 +77,7 @@ _26-02-20019_
 * _Code Coverage_
 * Divisão entre Domínio e código utilitário: `org.isel.mpd.weather` e `org.isel.mpd.util`.
 
-## <a name="aula-04">Aula 04 - PD Template Method; Queries naif</a>
+## <a name="aula-04"> PD Template Method; Queries naif; _Behavior Parameterization_ (Cap 2 -- Modern Java in Action)</a>
 _26-02-20019_
 
 * Eliminação de código repetido entre os métodos `getLines()` de `HttpRequest` e `MockRequest`
@@ -92,10 +92,10 @@ _26-02-20019_
    2.	**Parametrizar o valor** da descrição a comparar com `weatherDesc`: ` List<WeatherInfo> filterByDesc(List<WeatherInfo> src, String desc)`
    3.	Abstracção sobre o critério de pesquisa através de uma interface -- `WeatherPredicate`: `List<WeatherInfo> filter(List<WeatherInfo> src, WeatherPredicate pred)`
 * Distinção entre parametrização de **valor** vs **comportamento**
-* Introdução à técnica de **Behavior Parameterization**
+* Introdução à técnica de **Behavior Parameterization** (Cap 2 -- Modern Java in Action)
 * **Comportamento** parametrizado através de uma função.
 * Um **Tipo Função** = Interface com 1 método (_Interface Funcional_)
-* Introdução às **Expressões Lambda** como representação de **métodos anónimos**:
+* Introdução às **Expressões Lambda** como representação de **métodos anónimos** (Cap 3 -- Modern Java in Action):
    * Tal como uma _inner classe anónima_ resulta na criação de uma nova classe com um nome atribuído pelo compilador.
    * Uma **expressão lambda** resulta na criação de um novo método com um nome atribuído pelo compilador (**método anónimo**)
 * A utilização de **expressões lambda** evidencia a **parametrização de comportamento** onde é visível a passagem explícita de **código por parâmetro**.
