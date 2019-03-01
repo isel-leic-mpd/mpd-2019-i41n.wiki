@@ -115,7 +115,7 @@ _26-02-20019_
 ***
 
 * `LazyQueries` **versão 5** - implementação _Lazy_.
-* Noção de **Sequência** versus **Colecção**
+* Noção de **Sequência**
 * Exemplos de tipos sequência: `Iterable`, `IEnumerable` (em .Net), `Sequence` (em Kotlin).
 * Implementação das operações _Lazy_ com `Iterable`.
 * Actualização das assinaturas de `filter()`, `map()`, etc para trabalharem com `Iterable<T>` em vez de `List<T>`
@@ -127,6 +127,7 @@ _26-02-20019_
      (e.g. `filter()`, `map()`, `limit()`, etc).
   3. Podem ser infinitas (e.g. `iterate()`)
 * “_You can see a sequence as a set of values spread out in time. In contrast, a collection is a set of values spread out in space (here, computer memory)._” (cited in _Modern Java in Action_)
+* Comparação entre [Sequencias versus Colecções](collections-versus-sequences.pdf).
 
 ## <a name="aula-06"> Aula --- </a>
 
