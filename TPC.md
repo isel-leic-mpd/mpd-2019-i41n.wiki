@@ -13,9 +13,31 @@
 * **Elimine o código repetido que existe entre os métodos `pastWeather()` e
   `search()` colcando-o num método e/ou classe auxiliar `Request`.**
 
-## <a name="tpc-02">TPC 02</a> ##
+## <a name="tpc-02">TPC 02 - Lazy queries</a> ##
 
-* .........
+1. Volte a analisar em
+   [EagerQueries](./../../tree/master/aula05-queries-generics/src/main/java/org/isel/mpd/util/queries/EagerQueries.java)
+   a implementação dos métodos `filter()`,
+   `skip()`, `map(), `, `count()` e das **novas** operações _terminais_
+   `toArray()` e `first()`.
+   Repare na implementação _lazy_ de 
+   [LazyQueries](./../../tree/master/aula05-queries-generics/src/main/java/org/isel/mpd/util/queries/LazyQueries.java) com uma API semelhante à de
+   `EagerQueries` e o novo método `iterate()` que gera uma sequência infinita.
+2. Complete a implemetação de `IteratorFilter` de modo a passar os
+   respectivos testes unitários de `LazyQueriesTest`.
+3. Implemente em `LazyQueries` a operação `limit(Iterable<T> src, int nr)` que
+   retorna uma nova sequência com os primeiros `nr` elementos de `src`.
+   Implemente o respectivo teste unitário.
+   Garanta que a operação é implementada de forma Lazy.
+4. Observe a diferença no resultado do _output_ do teste `testFirstFilterMap()` em
+   `LazyQueriesTest` e `EagerQueriesTest`:
+   1. Repare na intercalação das mensagens no caso de `LazyQueriesTest`
+   2. Contabilize e justifique a diferença no número de mensagens apresenatadas
+      entre os dois casos.
+5. Resolva os _quizzes_ dos slides [Collections-versus-Sequemces](collections-versus-sequences.pdf)
+6. Faça uma implementação de um `IteratorInputStream` que seja usado em
+   `AbstractRequest` para que tenha uma implementação _lazy_ e evite a colecção
+   intermédia `lstLines` de `ArrayList`.
 
 ## <a name="tpc-03">TPC 03</a> ##
 

@@ -100,3 +100,23 @@ _26-02-20019_
    * Uma **expressão lambda** resulta na criação de um novo método com um nome atribuído pelo compilador (**método anónimo**)
 * A utilização de **expressões lambda** evidencia a **parametrização de comportamento** onde é visível a passagem explícita de **código por parâmetro**.
 
+## <a name="aula-05"> Lambdas e Genéricos (Cap 3 -- Modern Java in Action)</a>
+
+* `Queries` versão 4 - eliminar a dependência do **Modelo de Domínio**
+* Distinção entre **parâmetros formais** vs **parâmetros (argumentos) actuais**
+* Noção de **parâmetro de tipo** e **tipo parametrizado** (genérico)
+* **Métodos Genericos**: Métodos com parâmetros de tipo
+* **Inferência** dos parâmetros de tipo da Expressão Lambda
+* Implementação de métodos utilitários **parametrizados**: `filter`, `map`, `reduce`, `skip` e `forEach`.
+* **Operações Terminais** – produzem resultados que NÃO são sequências. E.g. `void forEach()`, `T reduce()`, `int count()`;
+* **Operações Intermédias** - produzem novas sequências. E.g. `map()`, `filter()`
+* Introdução das operações de `Queries` no parsing em `WeatherWebApi`
+
+***
+
+* Análise de funções do `java.util.function` e respectivos **descritores de funções**: `Predicate<T>`, `Function<T, R>`, `Consumer<T>` e `Supplier<T>`.
+* Anotação `@FunctionalInterface`
+
+***
+
+* Implementação das operações _Lazy_ com `Iterable`.
