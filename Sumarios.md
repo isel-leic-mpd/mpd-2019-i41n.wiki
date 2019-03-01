@@ -40,7 +40,7 @@ _19-02-2019_
 * Atenção ao **Número crescente de bibliotecas com APIs assíncronas**.
 * Promover a **concorrência** sem a programação explícita com _threads_ (aspectos internos tratados em Programação Concorrente)
 
-## <a name="aula-02">PD Decorator, try-with-resources, AutoCloseable</a>
+## <a name="aula-02">Aula 02 - PD Decorator, try-with-resources, AutoCloseable</a>
 _21-02-2019_
 
 * Aplicações com fonte de dados, e.g. Base de Dados, ficheiros, Web API, ou outra.
@@ -77,7 +77,7 @@ _26-02-20019_
 * _Code Coverage_
 * Divisão entre Domínio e código utilitário: `org.isel.mpd.weather` e `org.isel.mpd.util`.
 
-## <a name="aula-04"> PD Template Method; Queries naif; _Behavior Parameterization_ (Cap 2 -- Modern Java in Action)</a>
+## <a name="aula-04">Aula 04 - PD Template Method; Queries naif; _Behavior Parameterization_ (Cap 2 -- Modern Java in Action)</a>
 _26-02-20019_
 
 * Eliminação de código repetido entre os métodos `getLines()` de `HttpRequest` e `MockRequest`
@@ -100,23 +100,38 @@ _26-02-20019_
    * Uma **expressão lambda** resulta na criação de um novo método com um nome atribuído pelo compilador (**método anónimo**)
 * A utilização de **expressões lambda** evidencia a **parametrização de comportamento** onde é visível a passagem explícita de **código por parâmetro**.
 
-## <a name="aula-05"> Lambdas e Genéricos (Cap 3 -- Modern Java in Action)</a>
+## <a name="aula-05">Aula 05 - Lambdas; Genéricos; Queries Lazy (Cap 3 -- Modern Java in Action)</a>
 
-* `Queries` versão 4 - eliminar a dependência do **Modelo de Domínio**
+* `EagerQueries` **versão 4** - eliminar a dependência do **Modelo de Domínio**
 * Distinção entre **parâmetros formais** vs **parâmetros (argumentos) actuais**
 * Noção de **parâmetro de tipo** e **tipo parametrizado** (genérico)
 * **Métodos Genericos**: Métodos com parâmetros de tipo
 * **Inferência** dos parâmetros de tipo da Expressão Lambda
-* Implementação de métodos utilitários **parametrizados**: `filter`, `map`, `reduce`, `skip` e `forEach`.
-* **Operações Terminais** – produzem resultados que NÃO são sequências. E.g. `void forEach()`, `T reduce()`, `int count()`;
-* **Operações Intermédias** - produzem novas sequências. E.g. `map()`, `filter()`
-* Introdução das operações de `Queries` no parsing em `WeatherWebApi`
+* Implementação de métodos utilitários **parametrizados**: `filter`, `map`, `skip` e `count`.
+* **Operações Terminais** – produzem resultados que NÃO são sequências. E.g. `count()`.
+* **Operações Intermédias** - produzem novas sequências. E.g. `map()` e `filter()`.
+* Introdução das operações de `EagerQueries` no parsing em `WeatherWebApi`
 
 ***
+
+* `LazyQueries` **versão 5** - implementação _Lazy_.
+* Noção de **Sequência** versus **Colecção**
+* Exemplos de tipos sequência: `Iterable`, `IEnumerable` (em .Net), `Sequence` (em Kotlin).
+* Implementação das operações _Lazy_ com `Iterable`.
+* Actualização das assinaturas de `filter()`, `map()`, etc para trabalharem com `Iterable<T>` em vez de `List<T>`
+* Implementação lazy de `map()`: `return () -> new IteratorMap();`
+* Características de uma **Sequência**:
+  1. _Lazy_ – elementos computados _on demand_
+  2. [Deforestation](https://en.wikipedia.org/wiki/Deforestation_(computer_science))
+     – eliminar estruturas auxiliares (e.g. listas) em operações intermédias
+     (e.g. `filter()`, `map()`, `limit()`, etc).
+  3. Podem ser infinitas (e.g. `iterate()`)
+* “_You can see a sequence as a set of values spread out in time. In contrast, a collection is a set of values spread out in space (here, computer memory)._” (cited in _Modern Java in Action_)
+
+## <a name="aula-06"> Aula --- </a>
 
 * Análise de funções do `java.util.function` e respectivos **descritores de funções**: `Predicate<T>`, `Function<T, R>`, `Consumer<T>` e `Supplier<T>`.
 * Anotação `@FunctionalInterface`
 
-***
 
-* Implementação das operações _Lazy_ com `Iterable`.
+
