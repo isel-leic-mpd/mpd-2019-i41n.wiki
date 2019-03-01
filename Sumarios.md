@@ -3,6 +3,7 @@
 * _21-02-2019_ - [Aula 02 - PD Decorator, try-with-resources, AutoCloseable](#aula-02)
 * _26-02-2019_ - [Aula 03 - PD Strategy e Injecção de Dependências](#aula-03)
 * _26-02-2019_ - [Aula 04 - PD Template Method; Queries naif; _Behavior Parameterization_ (Cap 2 -- Modern Java in Action)](#aula-04)
+* _28-02-2019_ - [Aula 05 - Lambdas; Genéricos; Queries Lazy (Cap 3 -- Modern Java in Action)](#aula-05)
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
