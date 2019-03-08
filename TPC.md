@@ -39,9 +39,10 @@
    `AbstractRequest` para que tenha uma implementação _lazy_ e evite a colecção
    intermédia `lstLines` de `ArrayList`.
 
-## <a name="tpc-03">TPC 03</a> ##
+## <a name="tpc-03">TPC 03 -- `IteratorInputStream`</a> ##
 
-* .........
+Corrija a implementação de `IteratorInputStream` de modo a garantir o fecho do
+`InputStream` (`close()`) quando este tiver totalmente consumido.
 
 ## <a name="tpc-04">TPC 04</a> ##
 

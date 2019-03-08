@@ -4,6 +4,8 @@
 * _26-02-2019_ - [Aula 03 - PD Strategy e Injecção de Dependências](#aula-03)
 * _26-02-2019_ - [Aula 04 - PD Template Method; Queries naif; _Behavior Parameterization_ (Cap 2 -- Modern Java in Action)](#aula-04)
 * _28-02-2019_ - [Aula 05 - Lambdas; Genéricos; Queries Lazy (Cap 3 -- Modern Java in Action)](#aula-05)
+* _07-03-2019_ - [Aula 06 - Sequências; Implementações Lazy de `Iterable<T>`](#aula-06)
+
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
@@ -129,6 +131,24 @@ _26-02-20019_
   3. Podem ser infinitas (e.g. `iterate()`)
 * “_You can see a sequence as a set of values spread out in time. In contrast, a collection is a set of values spread out in space (here, computer memory)._” (cited in _Modern Java in Action_)
 * Comparação entre [Sequencias versus Colecções](collections-versus-sequences.pdf).
+
+
+## <a name="aula-06">Aula 06 - Sequências; Implementações Lazy de `Iterable<T>`</a>
+
+* Sequências infinitas – sequências baseadas no resultado de uma função -- e.g. aplicar ao `Math::random`.
+* Sequências infinitas são obrigatoriamente _Lazy_ `=>` não é possível manter uma lista auxiliar com os elementos.
+* Implementar `Iterable<T> generate(Supplier<T> s)`
+   * Implementação _lazy_ com um iterador auxiliar.
+* Operações de _short-circuit_ - computação finita sobre uma sequência infinita. E.g. `limit()`, `first()`.
+   * E.g. `limit(generate(Math::random), 7);`
+* Categorias de operações sobre sequências:
+  * _intermédias_ -- e.g. `map()`, `filter()`, `limit()`: `Seq -> Seq`
+  * _factory_ -- e.g. `generate()`, `iterate()`: `... -> Seq` 
+  * _terminais_ -- e.g. `first()`, `max()`: `Seq -> R`
+  * _short-circuiting_ -- e.g. `first()`, `limit()`
+* Implementação de `IteratorInputStream` e sua utilização em `AbstractRequest`.
+* Impossibilidade de usar _try-with-resources_ sobre o `InputStream` passado a `IteratorInputStream`
+
 
 ## <a name="aula-06"> Aula --- </a>
 
