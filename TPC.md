@@ -46,7 +46,8 @@ Corrija a implementação de `IteratorInputStream` de modo a garantir o fecho do
 
 ## <a name="tpc-04">TPC 04</a> ##
 
-* .........
+Concluir o teste `testPastWeatherInOporto` para contabilizar o número de pedidos
+feitos a `Request`.
 
 ## <a name="tpc-05">TPC 05</a> ##
 
