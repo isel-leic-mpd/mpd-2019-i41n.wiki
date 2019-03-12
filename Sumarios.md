@@ -6,6 +6,8 @@
 * _28-02-2019_ - [Aula 05 - Lambdas; Genéricos; Queries Lazy (Cap 3 -- Modern Java in Action)](#aula-05)
 * _07-03-2019_ - [Aula 06 - Sequências; Implementações Lazy de `Iterable<T>`](#aula-06)
 * _12-03-2019_ - [Aula 07 - Method References (secção 3.6)](#aula-07)
+* _12-03-2019_ - [Aula 08 - Modelo de Domínio versus DTOs](#aula-08)
+
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
