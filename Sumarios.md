@@ -5,7 +5,7 @@
 * _26-02-2019_ - [Aula 04 - PD Template Method; Queries naif; _Behavior Parameterization_ (Cap 2 -- Modern Java in Action)](#aula-04)
 * _28-02-2019_ - [Aula 05 - Lambdas; Genéricos; Queries Lazy (Cap 3 -- Modern Java in Action)](#aula-05)
 * _07-03-2019_ - [Aula 06 - Sequências; Implementações Lazy de `Iterable<T>`](#aula-06)
-
+* _12-03-2019_ - [Aula 07 - Method References (secção 3.6)](#aula-07)
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
@@ -150,10 +150,30 @@ _26-02-20019_
 * Impossibilidade de usar _try-with-resources_ sobre o `InputStream` passado a `IteratorInputStream`
 
 
-## <a name="aula-06"> Aula --- </a>
+## <a name="aula-07">Aula 07 - Method References (secção 3.6)</a>
 
-* Análise de funções do `java.util.function` e respectivos **descritores de funções**: `Predicate<T>`, `Function<T, R>`, `Consumer<T>` e `Supplier<T>`.
-* Anotação `@FunctionalInterface`
+* Resolução do TPC;
+* Adiar a abertura do `InputStream` `=>` passar a `IteratorInputStream` um `Supplier<InputStream>`
+
+***
+
+* Papel da Anotação `@FunctionalInterface`
+* Análise de funções do `java.util.function` e respectivos **descritores de
+  funções**: `Predicate<T>`, `Function<T,R>`,  `Supplier<T>` e `Consumer<T>`.
+
+***
+
+* Um **Tipo Função** = Interface com 1 método (_Interface Funcional_)
+* **Descritor** de uma Função versus **Assinatura**
+* **Descritor** de uma Função: `Tipos de Parâmetros` `=>` `Tipo de Retorno`
+* Sintaxe de **Method References** e conceito de **target reference**
+* As 3 formas de **target reference** em Java -- exemplos:
+   * métodos estáticos e.g. `Math::random`;
+   * métodos de instância para um objecto existente --e.g. `out::println`
+   * método de instância para objecto, que corresponderá ao **primeiro argumento da lambda** -- e.g. `WeatherInfo::getTempC`
+* Preferência pela utilização de **Method Reference** no lugar de lambda, sempre que a lamba apenas faça o reencaminhamento para um método => **Evita uma indirecção adicional**
+
+
 
 
 
