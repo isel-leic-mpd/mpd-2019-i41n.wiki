@@ -173,7 +173,15 @@ _26-02-20019_
    * método de instância para objecto, que corresponderá ao **primeiro argumento da lambda** -- e.g. `WeatherInfo::getTempC`
 * Preferência pela utilização de **Method Reference** no lugar de lambda, sempre que a lamba apenas faça o reencaminhamento para um método => **Evita uma indirecção adicional**
 
+## <a name="aula-08">Aula 08 - Modelo de Domínio versus DTOs</a>
 
-
-
-
+* **DTOs** definidos por: `WeatherInfo` e `LocationInfo`
+* **DTOs**: 
+    * imutáveis e **sem** relações entre entidades.
+    * Intanciados pelo _Data Source_, e.g. `WeatherWebApi`
+    * Conceito de **DTO** ([Data transfer object](https://en.wikipedia.org/wiki/Data_transfer_object))
+* **Model**: 
+    * Associação entre **Entidades de Domínio**: e.g. `Location` `--->*` `Weather`
+    * **Independente** do _Data Source_, e.g. `WeatherWebApi`
+    * Instanciados por serviços, e.g. `WeatherService`
+* `WeatherService` `------>` `WeatherWebApi` `------>` `Request`
