@@ -187,3 +187,27 @@ _26-02-20019_
     * **Independente** do _Data Source_, e.g. `WeatherWebApi`
     * Instanciados por serviços, e.g. `WeatherService`
 * `WeatherService` `------>` `WeatherWebApi` `------>` `Request`
+
+## <a name="aula-09">Aula 09 - ...</a>
+
+* Resolução do TPC -- Opção 1 -- padrão de desenho _Decorator_:
+  * `CountableRequest` extende `AbstractRequest` e tem um `AbstractRequest` (campo `req`).
+  * `CountableRequest` pode encapsular qualquer subtipo de `AbstractRequest`.
+  * e.g. `new CountableRequest(new HttpRequest())` ou `new CountableRequest(new MockRequest())` 
+* Resolução do TPC -- Opção 2 -- Composição de Funções:
+
+```java
+Request r = new HttpRequest();
+int[] count = {0};
+Request req = path -> {
+   count[0]++;
+   return r.getLines(path);
+};
+```
+
+***
+
+* Introdução à notação [**JSON**](http://json.org/)
+* Análise da estrutura da resposta JSON de `api.worldweatheronline.com` para `/search` e `/pastWeather`
+* Implementação das classes DTO de suporte à API Rest de World Weather Online.
+* Implementação de `WeatherRestApi` como implementação da interface `WeatherApi`
