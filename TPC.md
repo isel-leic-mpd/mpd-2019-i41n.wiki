@@ -51,7 +51,11 @@ feitos a `Request`.
 
 ## <a name="tpc-05">TPC 05</a> ##
 
-.........
+1. Substituir o _loop_ do método
+   [pastWeather()](../blob/master/aula09-restfull-and-gson/src/main/java/org/isel/mpd/weather/WeatherRestfullApi.java#L46)
+   de `WeatherRestfullApi` por um encadeamento de operações lazy `map(from(array), ... -> ...)`.
+2. Implementar o método `search()` de `WeatherRestfullApi` baseado nos dados
+   Json fornecidos pela Restful API do World Weather Online.
 
 ## <a name="tpc-06">TPC 06</a> ##
 
