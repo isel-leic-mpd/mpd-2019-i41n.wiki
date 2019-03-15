@@ -3,6 +3,7 @@
 * [Sumários](Sumarios)
 * [Avaliação](Avaliacao)
 * [TPC](TPC)
+* [**Trabalhos**](https://github.com/isel-leic-mpd/jingle)
 
 ## Bibliografia
 
