@@ -7,6 +7,10 @@
 * _07-03-2019_ - [Aula 06 - Sequências; Implementações Lazy de `Iterable<T>`](#aula-06)
 * _12-03-2019_ - [Aula 07 - Method References (secção 3.6)](#aula-07)
 * _12-03-2019_ - [Aula 08 - Modelo de Domínio versus DTOs](#aula-08)
+* _12-03-2019_ - [Aula 08 - Modelo de Domínio versus DTOs](#aula-08)
+* _14-03-2019_ - [Aula 09 - Composição de Funções (Cap 3.8 -- Java 8 in Action)](#aula-09)
+* _19-03-2019_ - [Aula 10 - Trabalho 1 laboratório; `Optional<T>`](#aula-10)
+* _19-03-2019_ - [Aula 11 - Trabalho 1 laboratório](#aula-11)
 
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
@@ -188,7 +192,7 @@ _26-02-20019_
     * Instanciados por serviços, e.g. `WeatherService`
 * `WeatherService` `------>` `WeatherWebApi` `------>` `Request`
 
-## <a name="aula-09">Aula 09 - ...</a>
+## <a name="aula-09">Aula 09 - Composição de Funções (Cap 3.8 -- Java 8 in Action)</a>
 
 * Resolução do TPC -- Opção 1 -- padrão de desenho _Decorator_:
   * `CountableRequest` extende `AbstractRequest` e tem um `AbstractRequest` (campo `req`).
@@ -211,3 +215,9 @@ Request req = path -> {
 * Análise da estrutura da resposta JSON de `api.worldweatheronline.com` para `/search` e `/pastWeather`
 * Implementação das classes DTO de suporte à API Rest de World Weather Online.
 * Implementação de `WeatherRestApi` como implementação da interface `WeatherApi`
+
+## <a name="aula-10">Aula 10 - Trabalho 1 laboratório; `Optional<T>`</a>
+
+* `Optional<T>` - um contentor para representar a presença ou ausência de um valor:
+   * `isPresent()` – retorna `true` se contiver um valor
+   * `get()`: `T` – retorna o valor presente, caso contrário lança `NoSuchElementException`
