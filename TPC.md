@@ -59,7 +59,11 @@ feitos a `Request`.
 
 ## <a name="tpc-06">TPC 06</a> ##
 
-.........
+Completar a implementação de
+[Cmposable](https://github.com/isel-leic-mpd/mpd-2019-i41n/blob/master/aula12-compose-andThen/src/main/java/org/isel/mpd/util/queries/Cmposable.java)
+de modo a passar o teste
+[testDayWithMaxTemperatureInOporto](https://github.com/isel-leic-mpd/mpd-2019-i41n/blob/master/aula12-compose-andThen/src/test/java/org/isel/mpd/weather/WeatherServiceTest.java#L62).
+
 
 ## <a name="tpc-07">TPC 07</a> ##
 
