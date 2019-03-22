@@ -253,3 +253,4 @@ Function<String, Iterable<String>> req = counter.andThen(r::getLines);
 * Implementação de uma função utilitária `comparing`: `<T, R extends Comparable<R>> Comparator<T> comparing(Function<T, R> getter)`
 * Análise da função de ordem superior `Comparator.andThen(Function<T, Comparable<R>> getter2)`
 * Encadeamento de chamadas  sucessivas com `andThen()`
+* Apresentação do [TPC06](https://github.com/isel-leic-mpd/mpd-2019-i41n/wiki/TPC#tpc-06)
