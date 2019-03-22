@@ -227,7 +227,7 @@ Request req = path -> {
 
 Esclarecimento de dúvidas do Trabalho 1.
 
-## <a name="aula-11">Aula 12 - Composição de Funções (Cap 3.8 -- Java 8 in Action)</a>
+## <a name="aula-12">Aula 12 - Composição de Funções (Cap 3.8 -- Java 8 in Action)</a>
 
 * Correcção do TPC05
 * Atrasar os pedidos HTTP resultantes da relação `Location` `------>` `WeatherInfo`;
