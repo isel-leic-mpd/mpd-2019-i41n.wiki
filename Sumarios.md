@@ -11,6 +11,7 @@
 * _14-03-2019_ - [Aula 09 - Composição de Funções (Cap 3.8 -- Java 8 in Action)](#aula-09)
 * _19-03-2019_ - [Aula 10 - Trabalho 1 laboratório; `Optional<T>`](#aula-10)
 * _19-03-2019_ - [Aula 11 - Trabalho 1 laboratório](#aula-11)
+* _21-03-2019_ - [Aula 12 - Composição de Funções (Cap 3.8 -- Java 8 in Action)](#aula-12)
 
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
@@ -221,3 +222,34 @@ Request req = path -> {
 * `Optional<T>` - um contentor para representar a presença ou ausência de um valor:
    * `isPresent()` – retorna `true` se contiver um valor
    * `get()`: `T` – retorna o valor presente, caso contrário lança `NoSuchElementException`
+
+## <a name="aula-11">Aula 11 - Trabalho 1 laboratório</a>
+
+Esclarecimento de dúvidas do Trabalho 1.
+
+## <a name="aula-11">Aula 12 - Composição de Funções (Cap 3.8 -- Java 8 in Action)</a>
+
+* Correcção do TPC05
+* Atrasar os pedidos HTTP resultantes da relação `Location` `------>` `WeatherInfo`;
+* `Iterable<WeatherInfo> wis = () -> api.pastWeather(...).iterator();`
+
+***
+
+* Conceito de [_Higher-order function_](https://en.wikipedia.org/wiki/Higher-order_function)
+* Métodos `default` e interfaces -- **Capítulo 13**
+* Exemplos de métodos default na API de `Function`: `compose()` e `andThen()`
+* Análise dos parâmetros genéricos de `Function.andThen()`
+* Exemplo de utilização do `andThen()`: 
+
+```java
+Request r = new HttpRequest();
+Function<String, String> counter = path -> { count[0]++; return path; };
+Function<String, Iterable<String>> req = counter.andThen(r::getLines);
+```
+
+* Análise da utilização equivalente com `compose()`
+* Implementação da função utilitária `max(Iterable<T> src, Comparator<T> cmp)`
+* Análise da função de ordem superior `Comparator.Comparing(Function<T, Comparable<R>> prop)`
+* Implementação de uma função utilitária `comparing`: `<T, R extends Comparable<R>> Comparator<T> comparing(Function<T, R> getter)`
+* Análise da função de ordem superior `Comparator.andThen(Function<T, Comparable<R>> getter2)`
+* Encadeamento de chamadas  sucessivas com `andThen()`
