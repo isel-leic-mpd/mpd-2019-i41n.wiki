@@ -12,7 +12,9 @@
 * _19-03-2019_ - [Aula 10 - Trabalho 1 laboratório; `Optional<T>`](#aula-10)
 * _19-03-2019_ - [Aula 11 - Trabalho 1 laboratório](#aula-11)
 * _21-03-2019_ - [Aula 12 - Composição de Funções (Cap 3.8 -- Java 8 in Action)](#aula-12)
-
+* _26-03-2019_ - Aula 13 - Trabalho 1 laboratório
+* _26-03-2019_ - Aula 14 - Trabalho 1 laboratório
+* _28-03-2019_ - [Aula 15 - Composição; Métodos default (Cap 13 -- Java 8 in Action)](#aula-15)
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
@@ -251,6 +253,23 @@ Function<String, Iterable<String>> req = counter.andThen(r::getLines);
 * Implementação da função utilitária `max(Iterable<T> src, Comparator<T> cmp)`
 * Análise da função de ordem superior `Comparator.Comparing(Function<T, Comparable<R>> prop)`
 * Implementação de uma função utilitária `comparing`: `<T, R extends Comparable<R>> Comparator<T> comparing(Function<T, R> getter)`
-* Análise da função de ordem superior `Comparator.andThen(Function<T, Comparable<R>> getter2)`
+* Análise da função de ordem superior `Comparator.andThen(Function<T, Comparable<U>> getter2)`
 * Encadeamento de chamadas  sucessivas com `andThen()`
 * Apresentação do [TPC06](https://github.com/isel-leic-mpd/mpd-2019-i41n/wiki/TPC#tpc-06)
+
+## <a name="aula-15">Aula 15 - Composição; Métodos default (Cap 13 -- Java 8 in Action)</a>
+
+* Resolução do [TPC06](https://github.com/isel-leic-mpd/mpd-2019-i41n/wiki/TPC#tpc-06)
+* **Versão 2**: Implementação de `Comparator<T, U> andThen(Function<T, U> getter2)`
+* Evidenciar a aplicação do padrão de desenho _Decorator_ na implementação do `andThen`
+* Simplificação do padrão de desenho _Decorator_ com recurso a métodos `default`
+* **Versão 3**: Implementação de `Cmposable<T, U> andThen(Function<T, U> getter2)`
+* Evidenciar o efeito numa [API
+  Fluente](https://en.wikipedia.org/wiki/Fluent_interface) como por exemplo:
+```java
+Cmposable<WeatherInfo> cmp = comparing(WeatherInfo::getDesc)
+                                .andThen(WeatherInfo::getTempC)
+                                .andThen(WeatherInfo::getPrecipMM)
+                                .andThen(WeatherInfo::getDate);
+```
+
