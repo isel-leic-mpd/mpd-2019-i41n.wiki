@@ -278,7 +278,8 @@ Cmposable<WeatherInfo> cmp = comparing(WeatherInfo::getDesc)
 ## <a name="aula-16">Aula 16 - java.util.stream - (Cap 4 e 5 -- Java 8 in Action)</a>
 
 * Substituição de `LazyQueries` e `Iterable` no package `weather` por `java.util.stream`.
-* **Streams API do Java 8** NÃO é só a disponibilização de um conjunto de funções utilitárias mas também: 
+* **Streams API do Java 8** NÃO é só a disponibilização de um conjunto de
+  funções (e.g. `map`, `filter`, `limit`, etc) utilitárias mas também: 
    1. Linguagem fluente => Maior expressividade
    2. Processamento on demand/lazy (`<=>` `Queries` com `Iterable`)
    3. Internal vs. external iteration (`spliterator()` vs `iterator`)
@@ -306,7 +307,7 @@ Integer maxTemp = data
 in time. In contrast, a collection is a set of values spread out in space (here, computer memory)_"
 * Opções para iterar um `Stream` mais que 1x:
    * `Supplier<Stream<...>>` -- mas pode implicações em IO.
-   * Guardar o resultado do `Stream` em memória e.g. `arr = str.toArray(...)` e posteriormente usar `Stream.of(arr)`.,
+   * Guardar o resultado do `Stream` em memória e.g. `arr = str.toArray(...)` e posteriormente usar `Stream.of(arr)`.
 
 ## <a name="aula-17">Aula 17 - Spliterator e AbstractSpliterator</a>
 
