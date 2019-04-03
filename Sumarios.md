@@ -15,6 +15,8 @@
 * _26-03-2019_ - Aula 13 - Trabalho 1 laboratório
 * _26-03-2019_ - Aula 14 - Trabalho 1 laboratório
 * _28-03-2019_ - [Aula 15 - Composição; Métodos default (Cap 13 -- Java 8 in Action)](#aula-15)
+* _02-04-2019_ - [Aula 16 - java.util.stream - (Cap 4 e 5 -- Java 8 in Action)](#aula-16)
+* _02-04-2019_ - [Aula 17 - Spliterator e AbstractSpliterator](#aula-17)
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
