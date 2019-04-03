@@ -67,8 +67,7 @@ de modo a passar o teste
 
 ## <a name="tpc-07">TPC 07</a> ##
 
-.........
-
+Completar as implementações de `IteratorCollapse` e `SpliteratorCollapse` da aula 17.
 
 ## <a name="tpc-08">TPC 08</a> ##
 
