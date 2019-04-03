@@ -273,3 +273,63 @@ Cmposable<WeatherInfo> cmp = comparing(WeatherInfo::getDesc)
                                 .andThen(WeatherInfo::getDate);
 ```
 
+## <a name="aula-16">Aula 16 - java.util.stream - (Cap 4 e 5 -- Java 8 in Action)</a>
+
+* Substituição de `LazyQueries` e `Iterable` no package `weather` por `java.util.stream`.
+* **Streams API do Java 8** NÃO é só a disponibilização de um conjunto de funções utilitárias mas também: 
+   1. Linguagem fluente => Maior expressividade
+   2. Processamento on demand/lazy (`<=>` `Queries` com `Iterable`)
+   3. Internal vs. external iteration (`spliterator()` vs `iterator`)
+   4. ~Capacidade de Processamento paralelo~ (**!!!! Cuidado !!!!**).
+* Exemplo API fluente:
+
+```java
+Integer maxTemp = data
+    .filter(s -> !s.startsWith("#")) // Filter comments
+    .skip(1)                         // Skip line: Not Available
+    .filter(isEvenLine)              // Filter even lines
+    .map(WeatherInfoDto::valueOf)
+    .map(WeatherInfoDto::getTempC)
+    .max(Integer::compare)
+    .get();
+```
+
+* Formas de iterar sobre `Stream`: 
+    * **Iterador Externo** – Obtém (**ASK**) os elementos do iterador: `iter = data.iterator(); T item = iter.next(); item.…` 
+    * **Iterador Interno** – Diz (**TELL**) ao iterador o que fazer: `iter = data.spliterator(); iter.tryAdvance(item -> … )` 
+* **Operações Terminais** – produzem resultados que NÃO são Streams. E.g. void, `List`, Array, etc.
+* **Operações Intermédias** - produzem novos Streams.
+* !!!! **Streams NÃO podem ser iterados mais que 1 vez**!!!! => Excepção: `stream has already been operated upon or closed”`
+* "_you can see a stream as a set of values spread out
+in time. In contrast, a collection is a set of values spread out in space (here, computer memory)_"
+* Opções para iterar um `Stream` mais que 1x:
+   * `Supplier<Stream<...>>` -- mas pode implicações em IO.
+   * Guardar o resultado do `Stream` em memória e.g. `arr = str.toArray(...)` e posteriormente usar `Stream.of(arr)`.,
+
+## <a name="aula-17">Aula 17 - Spliterator e AbstractSpliterator</a>
+
+* Como implementar uma operação sobre `Stream` que retorna um novo `Stream`?
+   1. Implementar um iterador `=>` preferencialmente `Spliterator`
+   2. Criar um stream a partir do iterador anterior com
+      `StreamSupport.stream(…)`;
+* Vantagens de `Spliterator`: 
+   1. “_lower per-element access costs_”, Bryan Goetz
+   2. `Stream` trabalha intrinsecamente com `Spliterator`, logo se usar
+      `Iterator` implica ser convertido.
+* **Exercício**: implementação de uma operação `collapse()` que junta elementos adjacentes iguais:
+  * `static <T> Stream<T> collapse(Stream<T> src)`
+* **versão 1** - Implementação de um iterador auxiliar `IteratorCollapse`.
+* **versão 2** - Implementação de um iterador auxiliar `SpliteratorCollapse`.
+* Overheads da conversão de `Iterator` em `Stream` (**versão 1**): 
+
+```java
+Iterable<T> srcIter = () -> src.iterator();
+Iterable<T> res = () -> new IteratorCollapse(srcIter); // Overhead 1: () -> ...
+return StreamSupport.stream(res.spliterator(), false); // Overhead 2: res.spliterator()
+```
+
+* `AbstractSpliterator` -- base para iteradores sem capacidade de processamento paralelo.
+* Implementação de um `SpliteratorCollapse` `<=>` `CollapseIterator`:
+   * ++ conciso
+   * um único método ` boolean tryAdvance(Consumer< T> action)`
+   * **sem** _overhead_ de conversão de `Iterator` `--->` `Spliterator`: `stream(new CollapseSpliterator<>(src.spliterator()), false)`
