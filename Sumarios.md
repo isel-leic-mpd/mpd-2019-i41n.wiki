@@ -17,6 +17,10 @@
 * _28-03-2019_ - [Aula 15 - Composição; Métodos default (Cap 13 -- Java 8 in Action)](#aula-15)
 * _02-04-2019_ - [Aula 16 - java.util.stream - (Cap 4 e 5 -- Java 8 in Action)](#aula-16)
 * _02-04-2019_ - [Aula 17 - Spliterator e AbstractSpliterator](#aula-17)
+* _04-04-2019_ - Aula 18 - Trabalho 2 laboratório
+* _09-04-2019_ - Aula 19 - Trabalho 2 laboratório
+* _09-04-2019_ - Aula 20 - Trabalho 2 laboratório
+* _11-04-2019_ - [Aula 21 - `Sequence<T>`](#aula-21)
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
@@ -336,3 +340,24 @@ return StreamSupport.stream(res.spliterator(), false); // Overhead 2: res.splite
    * ++ conciso
    * um único método ` boolean tryAdvance(Consumer< T> action)`
    * **sem** _overhead_ de conversão de `Iterator` `--->` `Spliterator`: `stream(new CollapseSpliterator<>(src.spliterator()), false)`
+
+## <a name="aula-21">Aula 21 - `Sequence<T>`</a>
+
+* **Criação de Streams**:
+    * método estático de `Stream`:  `<T> Stream<T> of(T... values)` -- stream de valores
+    * método estático de `Stream`:  `<T> Stream<T> empty()`
+    * método estático de `Arrays`:   `<T> Stream<T> stream(T[] array)`
+    * método estático de `Arrays`:   sobrecarga para cada tipo primitivo e.g. ` IntStream stream(int[] array)`
+* Streams infinitas – streams de funções: 
+   * `Stream<T> generate(Supplier<T> s)` -- e.g. aplicar ao MathRandom.
+   * Existem versões que **evitam boxing** como: `IntStream::generate(IntSupplier)` 
+   * ` Stream<T> iterate(T seed, final UnaryOperator<T> f)`
+
+***
+
+* Implementação de uma nova interface `Sequence<T>` com métodos utilitários (`map`, `filter`, etc) sobre sequências de elementos:
+   1. método de iteração abstracto: ` boolean tryAdvance(Consumer< T> action)`
+   2. métodos estáticos: `of(T...values)`, `generate(Supplier<T>)` e `of(Stream<T> values)`, 
+   3. métodos default: `map()` e `limit()`
+* Conversão de `Stream` `---->` `Sequence` com `src.spliterator()::tryAdvance`
+
