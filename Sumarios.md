@@ -21,7 +21,7 @@
 * _09-04-2019_ - Aula 19 - Trabalho 2 laboratório
 * _09-04-2019_ - Aula 20 - Trabalho 2 laboratório
 * _11-04-2019_ - [Aula 21 - `Sequence<T>`](#aula-21)
-* _16-04-2019_ - [Aula 22 - `reduce()` e `collect()`(#aula-22)
+* _16-04-2019_ - [Aula 22 - `reduce()` e `collect()`](#aula-22)
 * _16-04-2019_ - Aula 23 - Trabalho 2 laboratório
 
 
