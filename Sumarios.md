@@ -371,7 +371,7 @@ return StreamSupport.stream(res.spliterator(), false); // Overhead 2: res.splite
 * Especializações de `java.util.function` para tipos primitivos, e.g. `IntFunction`, `IntConsumer`, `IntPredicate`, etc.
 * Sobrecarga do método `map` para o tipo primitivo `int` -- `mapToInt()`
 * Streams de tipos primitivos: `IntStream`, `DoubleStream`, `LongStream`,
-* `mapToInt()` e `mapToObj`
+* `mapToInt()` e `mapToObj()`
 
 ***
 
@@ -391,7 +391,6 @@ return StreamSupport.stream(res.spliterator(), false); // Overhead 2: res.splite
 * Utilização de `collect` com _method handles_ `.collect( ArrayList::new, List::add, List::addAll );`
 * Método `<R,A> R collect(Collector<? super T,A,R> collector)`
 * Interface `interface Collector<T, A, R>`
-* Implementação de um `Joiner` que concatena todos os elementos de uma `Stream<T>` numa `String`
 * Collectors de `java.util.stream.Collectors`:
    * `toList()`;
    * `counting()`
