@@ -21,6 +21,9 @@
 * _09-04-2019_ - Aula 19 - Trabalho 2 laboratório
 * _09-04-2019_ - Aula 20 - Trabalho 2 laboratório
 * _11-04-2019_ - [Aula 21 - `Sequence<T>`](#aula-21)
+* _16-04-2019_ - [Aula 22 - `reduce()` e `collect()`(#aula-22)
+* _16-04-2019_ - Aula 23 - Trabalho 2 laboratório
+
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
@@ -361,3 +364,37 @@ return StreamSupport.stream(res.spliterator(), false); // Overhead 2: res.splite
    3. métodos default: `map()` e `limit()`
 * Conversão de `Stream` `---->` `Sequence` com `src.spliterator()::tryAdvance`
 
+## <a name="aula-22">Aula 21 - `reduce()` e `collect()`</a>
+
+* _Numeric Streams_ (Cap. 5.6 Java 8 in Action)
+* **Cuidados na utilização de tipos primitivos e operações de boxing**
+* Especializações de `java.util.function` para tipos primitivos, e.g. `IntFunction`, `IntConsumer`, `IntPredicate`, etc.
+* Sobrecarga do método `map` para o tipo primitivo `int` -- `mapToInt()`
+* Streams de tipos primitivos: `IntStream`, `DoubleStream`, `LongStream`,
+* `mapToInt()` e `mapToObj`
+
+***
+
+* Método `reduce()`
+* Implementar em `Sequence` `reduce(T seed, BinaryOperator<T> acc)`
+* Implementar em `Sequence` `reduce(U seed, BiFunction<U, T, U> acc)`
+* Testar o `reduce()` para fazer `max` e um `sum`
+* Análise de um caso de um `reduce()` com estado mutável patilhado.
+* Realização de um `toList` através de um `reduce`:
+  * através de `reduce(U, BiFunction<U, T, U>, BinaryOperator<U>)`
+  * papel do `combiner`
+  * `parallel().reduce(new LinkedList<Integer>(), (lst, curr) -> {...`
+  * **resultados inconsistentes** !!!!
+* `collect` -- _mutable reduction operation_
+* Detalhe de `<R> R collect(Supplier<R>, BiConsumer<R,? super T>, BiConsumer<R,R>)`
+* Evidenciar o facto de `collect` receber `Consumers` que retornam `void` e como tal pressupõem que actuam sobre os parâmetros recebidos.
+* Utilização de `collect` com _method handles_ `.collect( ArrayList::new, List::add, List::addAll );`
+* Método `<R,A> R collect(Collector<? super T,A,R> collector)`
+* Interface `interface Collector<T, A, R>`
+* Implementação de um `Joiner` que concatena todos os elementos de uma `Stream<T>` numa `String`
+* Collectors de `java.util.stream.Collectors`:
+   * `toList()`;
+   * `counting()`
+   * `maxBy()`
+   * ` joining(CharSequence delimiter)`
+______________________________________________________________
