@@ -23,8 +23,9 @@
 * _11-04-2019_ - [Aula 21 - `Sequence<T>`](#aula-21)
 * _16-04-2019_ - [Aula 22 - `reduce()` e `collect()`](#aula-22)
 * _16-04-2019_ - Aula 23 - Trabalho 2 laboratório
-* _30-04-2019_ - [Aula 24 - Sequencial vs Paralelo](#aula-24)
-* _30-04-2019_ - [Aula 25 - API assíncrona](#aula-25)
+* _30-04-2019_ - [Aula 24 - Sequencial vs Paralelo (Cap 15.2 -- Java 8 in Action)](#aula-24)
+* _30-04-2019_ - [Aula 25 - API assíncrona (Cap 15.2 -- Java 8 in Action)](#aula-25)
+* _02-05-2019_ - [Aula 26 - CompletableFuture (Cap 15.4 -- Java 8 in Action)](#aula-26)
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
@@ -429,3 +430,27 @@ return StreamSupport.stream(res.spliterator(), false); // Overhead 2: res.splite
 * !!!! **NÃO bloquear** !!!! `=>` evitar `.get()` ou `.join()`
 * Desenho de uma API assíncrona para o `countLines`: 
   * `void countLines(BiConsumer<Throwable, Integer> callback, String...paths)`
+
+## <a name="aula-26">Aula 26 - CompletableFuture (Cap 15.4 -- Java 8 in Action)</a>
+
+* **Modelo de chamada Assíncrono**
+* Abordagens de chamada assíncrona:
+   1. [Callback](https://en.wikipedia.org/wiki/Callback_(computer_programming)) e.g. node.js
+   2. [Promises](https://en.wikipedia.org/wiki/Futures_and_promises), e.g. .net `<=> Task`, Java `<=> CompletableFuture`
+   3. [`async`, `await`](https://en.wikipedia.org/wiki/Await)
+
+***
+
+* ` CompletableFuture<T>` implementação em Java do conceito de promise.
+* !!!ALERTA!!!! NÃO bloquear na obtenção da resposta : `Response resp = whenResponse.join()`
+* _Tell don’t Ask_
+* _Promise_:
+   * Contentor de um resultado
+   * **Continuações** permitem especificar _”o que fazer”_ quando o resultado está completo
+* Utilização de continuações para manipular subsequentes transformações do resultado do `CompletableFuture<T>`
+* Correspondência entre as operações de `Stream` e de `CompletableFuture`:
+  * `map(T --> R)` --- `thenApply(T --> R)`
+  * `flatMap(T --> Stream<R>)` --- `thenCompose(T --> CF<R>)`
+  * `peek(T --> void)` --- `whenComplete((T, Exception) --> void)`
+  * `zip(Stream<R>, (T, R) -> U)` --- `thenCombine(CF<R>, (T,R) -> U)`
+  * `forEach(T --> void)` --- `thenAccept(T --> void)`

@@ -71,7 +71,7 @@ Completar as implementações de `IteratorCollapse` e `SpliteratorCollapse` da a
 
 ## <a name="tpc-08">TPC 08</a> ##
 
-.........
+Completar a implementação de `Cf4` da aula 26 usando o método `thenCombine()` e realizar o respectivo teste unitário.
 
 ## <a name="tpc-09">TPC 09</a> ##
 
