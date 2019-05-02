@@ -23,7 +23,8 @@
 * _11-04-2019_ - [Aula 21 - `Sequence<T>`](#aula-21)
 * _16-04-2019_ - [Aula 22 - `reduce()` e `collect()`](#aula-22)
 * _16-04-2019_ - Aula 23 - Trabalho 2 laboratório
-
+* _30-04-2019_ - [Aula 24 - Sequencial vs Paralelo](#aula-24)
+* _30-04-2019_ - [Aula 25 - API assíncrona](#aula-25)
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
@@ -396,4 +397,35 @@ return StreamSupport.stream(res.spliterator(), false); // Overhead 2: res.splite
    * `counting()`
    * `maxBy()`
    * ` joining(CharSequence delimiter)`
-______________________________________________________________
+
+## <a name="aula-24">Aula 24 - Sequencial vs Paralelo</a>
+
+* Distinção entre Concorrência `!=` Paralelismo
+* Programação assíncrona `=>` objectivo: **NÃO Bloquear**
+* **Partilha de estado mutável** => sincronização (FORA do âmbito de MPD)
+* Evitar **Partilha de estado mutável**
+
+*** 
+
+* Exercício: contar o número de total de linhas de uma sequência de ficheiros.
+* `java.io`
+* `java.nio.Files` -- **Atenção** tem API bloqueante
+* `Files.lines(path).count()` -- bloqueante
+* Modelo de chamada síncrono
+* **Versão 0**: execução sequencial da contabilização do número de linhas de vários ficheiros.
+* **Versão 1**: paralelização através da criação explícita de instâncias de `Thread`
+* API de `Thread`: `Thread(Runnable)`, `start()` e `join()`.
+* Esquematização num diagrama de sequência que evidencia a diferença entre o modelo de chamada **síncrono** versus **assíncrono**.
+
+## <a name="aula-25">Aula 25 - API assíncrona</a>
+
+* **Versão 1**: !!! _Overhead_ na manipulação explícita de _Threads_ !!!
+* **Versão 2**: Utilização de um _Thread Pool_ (e.g. `ExecutorService`).
+* Distinção entre _Thread_ `!=` _Task_ (processamento `!=` trabalho)
+* API de `ExecutorService`: `Future<T> submit(Callable<T>)`; `T get()` de `Future<T>`
+* **Versão 3**: Utilização de uma API de IO Assíncrona, e.g. `AsyncFiles` (https://github.com/javasync/AsyncFileRw)
+* API de `AsyncFiles`: `readAll(String,  BiConsumer<Throwable, String>)`
+* Usar API Assíncrona `=>` implementar API Assíncrona
+* !!!! **NÃO bloquear** !!!! `=>` evitar `.get()` ou `.join()`
+* Desenho de uma API assíncrona para o `countLines`: 
+  * `void countLines(BiConsumer<Throwable, Integer> callback, String...paths)`
