@@ -26,6 +26,9 @@
 * _30-04-2019_ - [Aula 24 - Sequencial vs Paralelo (Cap 15.2 -- Java 8 in Action)](#aula-24)
 * _30-04-2019_ - [Aula 25 - API assíncrona (Cap 15.2 -- Java 8 in Action)](#aula-25)
 * _02-05-2019_ - [Aula 26 - CompletableFuture (Cap 15.4 -- Java 8 in Action)](#aula-26)
+* _07-05-2019_ - [Aula 27 - CompletableFuture (Cap 16)](#aula-27)
+* _07-05-2019_ - [Aula 28 - CompletableFuture (Cap 16)](#aula-28)
+
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
@@ -454,3 +457,41 @@ return StreamSupport.stream(res.spliterator(), false); // Overhead 2: res.splite
   * `peek(T --> void)` --- `whenComplete((T, Exception) --> void)`
   * `zip(Stream<R>, (T, R) -> U)` --- `thenCombine(CF<R>, (T,R) -> U)`
   * `forEach(T --> void)` --- `thenAccept(T --> void)`
+
+## <a name="aula-27">Aula 27 - CompletableFuture (Cap 16)</a>
+
+* Operações intermédias de `CompletableFuture` semelhantes às de `Stream`
+* Combinar o resultado de dois `CompletableFuture` com `thenCombine()`
+* Analogia ao `zip(Stream<U>, BiFunction<T,U,R): Stream<R>`:
+  * `thenCombine(CF<U>, BiFunction<T,U,R): CF<R>`
+* Utilização do `.thenAccept(n -> assertEquals(...))` no teste unitário para avaliar o resultado do CF
+* !!!!**ALERTA** necessidade do `join()` a seguir ao `thenAccept()` no teste unitario.
+* Analogia do `thenAccept(Consumer<T>)` com o `forEach(Consumer<T>)` de `Stream`
+* Implementação de um `countLines(String...paths)`
+* Combinar o resultado de vários `CompletableFuture` com `allOf()`
+* `allOf​(CompletableFuture<?>... cfs): CompletableFuture<Void>`
+* Utilização de `thenApply` para transformar `CF<void> --> CF<Integer>`
+* `thenApply​(Function<T,R>): CompletableFuture<R>`
+* Analogia a `map(Function<T,R>): Stream<R>`
+* Resumo:
+  * `thenCombine(CF<U>, BiFunction<T,U,R): CF<R>`
+  * `thenAccept(Consumer<T>): CF<Void>`
+  * `allOf​(CF<?>... cfs): CF<Void>`
+  * `thenApply​(Function<T,R>): CF<R>`
+
+## <a name="aula-28">Aula 28 - CompletableFuture (Cap 16)</a>
+
+* Pedido HTTP assíncrono em Java com a biblioteca `AsyncHttpClient`:
+```java
+    CompletableFuture<Response> whenResponse = asyncHttpClient
+            .prepareGet(path)
+            .addHeader("...", "...")
+            .execute()
+            .toCompletableFuture();
+```
+* Implementação de `fetchAndSumBodies(Sring...urls)`
+* Implementação de `fetchAndSumBodies(Path folder)`:
+  * Pedido HTTP para o URL dado por cada ficheiro presente numa pasta;
+  * Composição de resultados obtidos de `AsyncFiles` com `HttpAsyncClient`
+  * `thenCompose(Function<T, CF<R>): CF<R>`
+* Analogia entre o `thenCompose()` e o `flatMap()`
