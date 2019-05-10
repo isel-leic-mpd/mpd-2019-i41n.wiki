@@ -495,3 +495,42 @@ return StreamSupport.stream(res.spliterator(), false); // Overhead 2: res.splite
   * Composição de resultados obtidos de `AsyncFiles` com `HttpAsyncClient`
   * `thenCompose(Function<T, CF<R>): CF<R>`
 * Analogia entre o `thenCompose()` e o `flatMap()`
+
+## <a name="aula-28">Aula 29 - CompletableFuture and Optional (Cap 11)</a>
+
+
+* Implementação de `WeatherWebApi` com API Assíncrona usando `AsyncHttpClient`.
+* Passagem de _return type_ de `Stream<WeatherInfo>` para `CompletableFuture<Stream<WeatherInfo>>`.
+* !!! **Problema** na reutilização do `Stream<WeatherInfo>`
+* Alteração de _return type_ para `CompletableFuture<List<WeatherInfo>>`
+* `AsyncHttpClient` como `AutoCloseable` `=>` libertar recursos (i.e. `close()`)
+* !!! **Problema** da impossibilidade de utilização de `try` _with resources_:
+  * Execução assíncrona da continuação `.thenApply(Response::getResponseBody)`
+* `.thenApply(body -> { close(ahc); return body; })` `<=>` `whenComplete(... -> close(ahc))`
+* Analogia com o `peek` de `Stream`.
+* Passagem de: 
+```java
+    .toCompletableFuture()
+    .thenApply(resp -> {
+                String body = resp.getResponseBody();
+                close(ahc);
+                PastWeatherDto dto = gson.fromJson(body, PastWeatherDto.class);
+                return fromDtoToWeatherInfo(dto);
+            });
+```
+para:
+```java
+    .toCompletableFuture()                 // CF<Response>
+    .thenApply(Response::getResponseBody)  // CF<String>
+    .whenComplete((res, ex) -> close(ahc)) // CF<String>
+    .thenApply(WeatherWebApi::fromDtoToWeatherInfo) // CF<List<WeatherInfo>>
+```
+* _Using Optional as a better alternative to null_ Cap 11
+* _How do you model the absence of a value?_
+* _Reducing NullPointerExceptions with defensive checking_
+* _Extracting and transforming values from Optionals with map_
+* Correspondência entre operações de `Stream`, `Optional` e `CompletableFuture`:
+<a href="https://gist.github.com/fmcarvalho/2be5ff6419f9d5d8df8c9c11fcd45271"><img width="800" alt="Stream-Optional-CF" src="https://user-images.githubusercontent.com/578217/57518402-d4e59f00-7310-11e9-8ae0-f41a91aafd64.png"></a>
+
+
+(*) does not exist in JDK.

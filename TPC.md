@@ -75,4 +75,6 @@ Completar a implementação de `Cf4` da aula 26 usando o método `thenCombine()`
 
 ## <a name="tpc-09">TPC 09</a> ##
 
-.........
+Eliminar a utilização de `if` no método
+[getCarInsuranceName](https://github.com/isel-leic-mpd/mpd-2019-i41n/blob/master/aula29-composing-monads/src/main/java/org/javasync/idioms/Person.java#L9)
+usando as operações inermédias de `Optional<T>`.
