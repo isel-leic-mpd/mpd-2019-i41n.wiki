@@ -496,7 +496,7 @@ return StreamSupport.stream(res.spliterator(), false); // Overhead 2: res.splite
   * `thenCompose(Function<T, CF<R>): CF<R>`
 * Analogia entre o `thenCompose()` e o `flatMap()`
 
-## <a name="aula-28">Aula 29 - CompletableFuture and Optional (Cap 11)</a>
+## <a name="aula-29">Aula 29 - CompletableFuture and Optional (Cap 11)</a>
 
 
 * Implementação de `WeatherWebApi` com API Assíncrona usando `AsyncHttpClient`.
