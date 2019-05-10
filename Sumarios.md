@@ -28,7 +28,7 @@
 * _02-05-2019_ - [Aula 26 - CompletableFuture (Cap 15.4 -- Java 8 in Action)](#aula-26)
 * _07-05-2019_ - [Aula 27 - CompletableFuture (Cap 16)](#aula-27)
 * _07-05-2019_ - [Aula 28 - CompletableFuture (Cap 16)](#aula-28)
-
+* _09-05-2019_ - [Aula 29 - CompletableFuture and Optional (Cap 11)](#aula-29)
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
