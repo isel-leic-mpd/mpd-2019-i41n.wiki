@@ -78,3 +78,15 @@ Completar a implementação de `Cf4` da aula 26 usando o método `thenCombine()`
 Eliminar a utilização de `if` no método
 [getCarInsuranceName](https://github.com/isel-leic-mpd/mpd-2019-i41n/blob/master/aula29-composing-monads/src/main/java/org/javasync/idioms/Person.java#L9)
 usando as operações inermédias de `Optional<T>`.
+
+## <a name="tpc-10">TPC 10</a> ##
+
+1. Susbstitua a implementação de `TempInfo` da aula 31 por duas classes `TempInC` e
+`TempInF` que representam respectivamente a temperatura en graus celcius e
+fahrenheits.
+Altere o método `getTemperatures()` para `getFahrenheitsTemps()` que retorna um 
+`Publisher<TempInF>` e por sua vez `getCelsiusTemperatures()` passa a retornar
+`Publisher<TempInC`.
+Altere o `TempProcessor` em conformidade com os novos tipos.
+
+2. Implemente em `Publishers` o método `filter()`.
