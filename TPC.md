@@ -89,4 +89,5 @@ Altere o método `getTemperatures()` para `getFahrenheitsTemps()` que retorna um
 `Publisher<TempInC`.
 Altere o `TempProcessor` em conformidade com os novos tipos.
 
-2. Implemente em `Publishers` o método `filter()`.
+2. Implemente em `Publishers` o método `filter()` e adicione um teste unitário
+para esta operação, baseado no teste [testPublisherMap()](https://github.com/isel-leic-mpd/mpd-2019-i41n/blob/master/aula31-reactive-streams-processor/src/test/java/org/isel/mpd/util/test/PublishersTest.java#L38).
