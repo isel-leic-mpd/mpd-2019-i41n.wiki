@@ -29,6 +29,8 @@
 * _07-05-2019_ - [Aula 27 - CompletableFuture (Cap 16)](#aula-27)
 * _07-05-2019_ - [Aula 28 - CompletableFuture (Cap 16)](#aula-28)
 * _09-05-2019_ - [Aula 29 - CompletableFuture and Optional (Cap 11)](#aula-29)
+* _14-05-2019_ - [Aula 30 - Reactive Streams (Cap 17.1, 17.2.1 e 17.2.2)](#aula-30)
+* _14-05-2019_ - [Aula 31 - Processor -- operação intermédia (Cap 17.2.3)](#aula-31)
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
@@ -534,3 +536,35 @@ para:
 
 
 (*) does not exist in JDK.
+
+## <a name="aula-30">Aula 30 - Reactive Streams (Cap 17.1, 17.2.1 e 17.2.2)</a>
+
+* _Reactive Streams_:
+  1. _Streams_
+  2. _potentially unbounded_
+  3. Assíncronas
+  4. _Nonblocking  backpressure_
+* _composing asynchronous and event-based programs using observable collections_
+* História:
+  1. 2009 [.Net Reactive Extensions](https://github.com/dotnet/reactive). Um dos autores [Erik Meijer](https://en.wikipedia.org/wiki/Erik_Meijer_(computer_scientist)).
+  2. 2013 [ReactiveX](http://reactivex.io/) suporte para Java, Js, Scala, etc
+  3. 2013 envolvimento da Netflix, Pivotal, Lightbend, entre outras.
+  4. 2013 Bibliotecas alternativas: Akka, Play, Reactor, Vert.X, etc.
+  5. 2015 Standard integrante do JDK 9 `java.util.concurrent.Flow`.
+* Baseado no padrão _publish-subscribe_ (_observer_ ou _listener_ no Android ).
+* Revisão do padrão de desenho `Observer`
+* Exemplo do `OnClickListener`
+* **_Backpressure_** - possibilidade de o _listener_ dizer ao _publisher_
+  (produtor de eventos) quantos eventos quer receber.
+* Objectivo: o _publisher_ não "esmagar" o _subscriber_ (_observer_ ou _listener_)
+* Detalhes das interfaces incluidas em `java.util.concurrent.Flow`:
+  * `Publisher<T>`
+  * `Subscription`
+  * `Subscriber<T>`
+* Implementação de um exemplo de geração aleatóra de temperaturas para uma cidade.
+
+## <a name="aula-30">Aula 31 - Processor -- operação intermédia (Cap 17.2.3)</a>
+
+* Interface `Processor<T,R>`
+* Implementação de um `TempProcessor` que converte Fahrenheits em Celcius.
+* Implementação da operação genérica: `Publisher<R> map(Publisher<T> src, Function<T,R> mapper)`
