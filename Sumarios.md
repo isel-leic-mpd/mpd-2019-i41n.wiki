@@ -31,7 +31,7 @@
 * _09-05-2019_ - [Aula 29 - CompletableFuture and Optional (Cap 11)](#aula-29)
 * _14-05-2019_ - [Aula 30 - Reactive Streams (Cap 17.1, 17.2.1 e 17.2.2)](#aula-30)
 * _14-05-2019_ - [Aula 31 - Processor -- operação intermédia (Cap 17.2.3)](#aula-31)
-* _16-05-2019_ - [Aula 32 - _Adding an Executor to the Subscription_ (Cap 17.2.2)(#aula-32)
+* _16-05-2019_ - [Aula 32 - _Adding an Executor to the Subscription_ (Cap 17.2.2)](#aula-32)
 
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
