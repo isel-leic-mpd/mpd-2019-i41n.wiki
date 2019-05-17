@@ -91,3 +91,16 @@ Altere o `TempProcessor` em conformidade com os novos tipos.
 
 2. Implemente em `Publishers` o método `filter()` e adicione um teste unitário
 para esta operação, baseado no teste [testPublisherMap()](https://github.com/isel-leic-mpd/mpd-2019-i41n/blob/master/aula31-reactive-streams-processor/src/test/java/org/isel/mpd/util/test/PublishersTest.java#L38).
+
+## <a name="tpc-11">TPC 11</a> ##
+
+1. Completar o exercício da aula e a  implementação de
+   `SubscriptionFromArray<T>`
+   * Substituir a implementação da classe `SubscriptionFromArray<T>` pela do
+     aluno e verificar que passa o teste unitário.
+2. Implementar o método `Publisher<T> filter(Publisher<T> src, Predicate<T> p)`
+   com base na estrutura do método `map()`:
+   * Verificar que passa no teste unitário a verificação `assertPublisherInBulk`
+   * Verificar que passa no teste unitário a verificação
+     `assertPublisherIndividually`
+
