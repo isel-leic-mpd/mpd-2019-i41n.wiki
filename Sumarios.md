@@ -32,7 +32,8 @@
 * _14-05-2019_ - [Aula 30 - Reactive Streams (Cap 17.1, 17.2.1 e 17.2.2)](#aula-30)
 * _14-05-2019_ - [Aula 31 - Processor -- operação intermédia (Cap 17.2.3)](#aula-31)
 * _16-05-2019_ - [Aula 32 - _Adding an Executor to the Subscription_ (Cap 17.2.2)](#aula-32)
-
+* _21-05-2019_ - [Aula 33 - RxJava (Cap 17.3)](#aula-33)
+* _21-05-2019_ - [Aula 34 - Modelo reactivo](#aula-34)
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
@@ -579,4 +580,31 @@ de `TempSubscription`. Abordagem do método `of(...)`:
   * `return sub -> sub.onSubscribe(new SubscriptionFromArray<>(args, sub));`
   * implementar a classe `SubscriptionFromArray<T>`
 * **TPC**: implementar `Publisher<T> filter(Publisher<T> src, Predicate<T> p)` com base no método `map()`
+
+## <a name="aula-33">Aula 33 - RxJava (Cap 17.3)</a>
+
+* Anatomia de um _pipeline_ de _streams_:
+  * _Data Source_ e.g. `Stream.of()`, `col.stream()`, `StreamSupport.stream(...)`, etc
+  * 0 ou várias operações intermédias: `map()`, `filter()`, `flatMap()`, `peek()`, `limit()`, etc
+  * Operação terminal: `forEach()`, `reduce()`, `collect()`, etc
+* Implementar operações para `Publisher`:
+  *  _data source_ `Publisher<T> of(T...args)`
+  * operações intermédias: 
+     * `Publisher<R> map(Publisher<T> src, Function<T,R> mapper)`
+     * `Publisher<T> filter(Publisher<T> src, Predicate<T> p)`
+* Diagramas de sequência demonstrando interacções entre _data source_, `Subscriber` intermédio e o `Subscriber` terminal.
+
+***
+
+* Introdução ao RxJava
+* Distinção entre `Flowable` e `Observable` (**sem backpressure**)
+* Interface `Observer`
+* Criação de _data source_: `Observable.just( "first", "second" )`
+* Operações terminais: 
+  * `obs.subscribe(Observer<T>)`
+  * `obs.subscribe(Consumer<T>)`
+  * `obs.subscribe(Consumer<T>, Consumer<Throwable>)`
+  * etc
+
+## <a name="aula-34">Aula 34 - Modelo Reactivo</a>
 
