@@ -118,4 +118,6 @@ Abordagem:
     [pastWeatherOnSeveralMonths()](https://github.com/isel-leic-mpd/mpd-2019-i41n/blob/master/aula34-reactive-model/src/test/java/org/isel/mpd/weather/WeatherWebApiTest.java#L44)
   * juntar num único `Observable<WeatherInfo>` o histório de informações
     climatéricas de todos os sub-intervalos anteriores.
+  * verifique o correcto funcionamento de `pastWeather(...)` de `WeatherService`
+    implementando o respectivo teste unitário.
 
