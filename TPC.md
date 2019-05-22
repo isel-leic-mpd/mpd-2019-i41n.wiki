@@ -104,3 +104,18 @@ para esta operação, baseado no teste [testPublisherMap()](https://github.com/i
    * Verificar que passa no teste unitário a verificação
      `assertPublisherIndividually`
 
+## <a name="tpc-12">TPC 12</a> ##
+
+Implementar em `WeatherService` num método `Observable<WeatherInfo>
+pastWeather(...)`. Note que o intervalo de datas passado a `pastWeather(...)`
+pode incluir diferentes meses. Tenha em atenção a limitação do
+**worldweatheronline**: _the enddate parameter must have the same month and year
+as the date parameter._
+
+Abordagem:
+  * dado um intervalo de datas que inclui vários meses, repartir em
+    sub-intervalos distintos para cada um dos meses. E.g.
+    [pastWeatherOnSeveralMonths()](https://github.com/isel-leic-mpd/mpd-2019-i41n/blob/master/aula34-reactive-model/src/test/java/org/isel/mpd/weather/WeatherWebApiTest.java#L44)
+  * juntar num único `Observable<WeatherInfo>` o histório de informações
+    climatéricas de todos os sub-intervalos anteriores.
+

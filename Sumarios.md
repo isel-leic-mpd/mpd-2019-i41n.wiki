@@ -530,6 +530,9 @@ para:
     .whenComplete((res, ex) -> close(ahc)) // CF<String>
     .thenApply(WeatherWebApi::fromDtoToWeatherInfo) // CF<List<WeatherInfo>>
 ```
+
+***
+
 * _Using Optional as a better alternative to null_ Cap 11
 * _How do you model the absence of a value?_
 * _Reducing NullPointerExceptions with defensive checking_
@@ -583,20 +586,24 @@ de `TempSubscription`. Abordagem do método `of(...)`:
 
 ## <a name="aula-33">Aula 33 - RxJava (Cap 17.3)</a>
 
-* Anatomia de um _pipeline_ de _streams_:
-  * _Data Source_ e.g. `Stream.of()`, `col.stream()`, `StreamSupport.stream(...)`, etc
-  * 0 ou várias operações intermédias: `map()`, `filter()`, `flatMap()`, `peek()`, `limit()`, etc
-  * Operação terminal: `forEach()`, `reduce()`, `collect()`, etc
+* Anatomia de um [_pipeline_ de _streams_](https://developer.ibm.com/articles/j-java-streams-3-brian-goetz/#stream-pipelines):
+  * _data source_ `->` _intermediate op._`*` `->` _terminal op._
+    1. _data source_ e.g. `Stream.of()`, `col.stream()`, `StreamSupport.stream(...)`, etc
+    2. 0 ou várias operações intermédias: `map()`, `filter()`, `flatMap()`, `peek()`, `limit()`, etc
+    3. Operação terminal: `forEach()`, `reduce()`, `collect()`, etc
 * Implementar operações para `Publisher`:
-  *  _data source_ `Publisher<T> of(T...args)`
+  *  _data source_: `static <T> Publisher<T> of(T...args)`
   * operações intermédias: 
      * `Publisher<R> map(Publisher<T> src, Function<T,R> mapper)`
      * `Publisher<T> filter(Publisher<T> src, Predicate<T> p)`
-* Diagramas de sequência demonstrando interacções entre _data source_, `Subscriber` intermédio e o `Subscriber` terminal.
+* Diagramas de sequência demonstrando interacções entre:
+  * _data source_ `<->` `Subscriber` intermédio `<->` `Subscriber` terminal.
 
 ***
-
-* Introdução ao RxJava
+* Implementações de `Publisher`:
+  * `Flux` da biblioteca [Reactor](https://github.com/reactor/reactor-core)
+  * `Flowable` da biblioteca [RxJava](https://github.com/ReactiveX/RxJava)
+* Introdução ao RxJava:
 * Distinção entre `Flowable` e `Observable` (**sem backpressure**)
 * Interface `Observer`
 * Criação de _data source_: `Observable.just( "first", "second" )`
@@ -604,7 +611,28 @@ de `TempSubscription`. Abordagem do método `of(...)`:
   * `obs.subscribe(Observer<T>)`
   * `obs.subscribe(Consumer<T>)`
   * `obs.subscribe(Consumer<T>, Consumer<Throwable>)`
-  * etc
+  * distinção entre `subscribe()` e `blockingSubscribe()`
 
 ## <a name="aula-34">Aula 34 - Modelo Reactivo</a>
+
+* `CompletableFuture<Stream<WeatherInfo>>`
+  * Resultado **assíncrono** de uma **sequência** de objectos `WeatherInfo`
+  * _asynchronous stream_ `<=>` `Publisher` ou `Observable`
+* Passagem de `CompletableFuture<Stream<WeatherInfo>>` para: 
+  * `Observable<WeatherInfo>`
+```java
+CompletableFuture<Stream<WeatherInfo>> cfStrm = ...
+Observable<WeatherInfo> pub = Observable
+            .fromFuture(cfStrm)
+            .flatMap(strm -> fromIterable(strm::iterator));
+```
+* **worldweatheronline**: _the enddate parameter must have the same month and
+  year as the date parameter._
+* **Exercício**: 
+  * dado um intervalo de datas que inclui vários meses, repartir em
+    sub-intervalos distintos para cada um dos meses. E.g.
+    [pastWeatherOnSeveralMonths()](https://github.com/isel-leic-mpd/mpd-2019-i41n/blob/master/aula34-reactive-model/src/test/java/org/isel/mpd/weather/WeatherWebApiTest.java#L44)
+  * juntar num único `Observable<WeatherInfo>` o histório de informações
+    climatéricas de todos os sub-intervalos anteriores.
+  * Implementar em `WeatherService` num método `Observable<WeatherInfo> pastWeather(...)`
 
