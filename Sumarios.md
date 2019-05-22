@@ -635,4 +635,4 @@ Observable<WeatherInfo> pub = Observable
   * juntar num único `Observable<WeatherInfo>` o histório de informações
     climatéricas de todos os sub-intervalos anteriores.
   * Implementar em `WeatherService` num método `Observable<WeatherInfo> pastWeather(...)`
-
+* [TPC12](https://github.com/isel-leic-mpd/mpd-2019-i41n/wiki/TPC#tpc-12)
