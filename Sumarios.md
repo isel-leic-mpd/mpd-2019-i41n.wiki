@@ -636,3 +636,11 @@ Observable<WeatherInfo> pub = Observable
     climatéricas de todos os sub-intervalos anteriores.
   * Implementar em `WeatherService` num método `Observable<WeatherInfo> pastWeather(...)`
 * [TPC12](https://github.com/isel-leic-mpd/mpd-2019-i41n/wiki/TPC#tpc-12)
+
+## <a name="aula-35">Aula 35 - Modelo Reactivo</a>
+
+* Continução do exercício do [TPC12](https://github.com/isel-leic-mpd/mpd-2019-i41n/wiki/TPC#tpc-12)
+
+<a href="https://raw.githubusercontent.com/wiki/isel-leic-mpd/mpd-2019-i41n/WS-WWA-Observable.png" target="_blank">
+   <img src="WS-WWA-Observable.png" width="700px">
+</a>
