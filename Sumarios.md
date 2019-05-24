@@ -34,6 +34,7 @@
 * _16-05-2019_ - [Aula 32 - _Adding an Executor to the Subscription_ (Cap 17.2.2)](#aula-32)
 * _21-05-2019_ - [Aula 33 - RxJava (Cap 17.3)](#aula-33)
 * _21-05-2019_ - [Aula 34 - Modelo reactivo](#aula-34)
+* _23-05-2019_ - [Aula 35 - Modelo reactivo](#aula-35)
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
