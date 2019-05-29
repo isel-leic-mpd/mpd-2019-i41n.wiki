@@ -4,6 +4,17 @@
 * [Avaliação](Avaliacao)
 * [TPC](TPC)
 * [**Trabalhos**](https://github.com/isel-leic-mpd/jingle)
+* Exames passados (o modelo actual segue a **estrutura dos exames de 2018**):
+  * [isel-mp-2016-teste1-v3.pdf](isel-mp-2016-teste1-v3.pdf)
+  * [isel-mp-2016-teste2-v2.pdf](isel-mp-2016-teste2-v2.pdf)
+  * [isel-mpd-2017-teste1-v1.pdf](isel-mpd-2017-teste1-v1.pdf)
+  * [isel-mpd-2017-teste2-v2.pdf](isel-mpd-2017-teste2-v2.pdf)
+  * [isel-mpd-2018-teste1-v2.pdf](isel-mpd-2018-teste1-v2.pdf)
+  * [isel-mpd-2018-teste2-v4.pdf](isel-mpd-2018-teste2-v4.pdf)
+  * **NOTA** Desde 2018 deixaram de existir exercícios de construção de
+    pipelines de operações exclusivamente de `Stream`. Exemplos:
+    `getArtistsNamesSortedAlphabetically` ou
+    `getMailsWithMostDestinationsPerUser`.
 
 ## Bibliografia
 
