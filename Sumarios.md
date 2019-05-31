@@ -37,6 +37,7 @@
 * _23-05-2019_ - [Aula 35 - Modelo reactivo](#aula-35)
 * _29-05-2019_ - Aula 36 - Trabalho 3 laboratório
 * _29-05-2019_ - Aula 37 - Trabalho 3 laboratório
+* _30-05-2019_ - [Aula 38 - Aplicação Web; Async Handlers; VertX](#aula-38)
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
@@ -647,3 +648,46 @@ Observable<WeatherInfo> pub = Observable
 <a href="https://raw.githubusercontent.com/wiki/isel-leic-mpd/mpd-2019-i41n/WS-WWA-Observable.png" target="_blank">
    <img src="WS-WWA-Observable.png" width="700px">
 </a>
+
+## <a name="aula-38">Aula 38 - Aplicação Web; Async Handlers; VertX</a>
+
+* **Schemes**, e.g. _scheme_ `http://`--DNS e protocolo http
+* _scheme_`/`domínio`/`_path_
+* Passagem de parâmetros/dados por:
+   1. _query-string_ 
+   3. _path parameters_
+   3. corpo do pedido
+* Aplicação Web:
+  * **Rota**: Associação  entre _path_ e _handler_
+  * _handler_:
+    1. Extrai parametros do pedido HTTP e passa-os ao serviço.
+    2. Transforma o retorno do serviço em HTML e envia resposta HTTP.
+  * _controller_ = `{handler1, handler2, ...}`
+  * _view_ = representação do modelo (e.g. HTML)
+  * _model_ - inclui _entidades de domínio_ (e.g. `WeatherInfo`, `Location`, etc )
+
+***
+
+* Utilização do [VertX](https://vertx.io/docs/vertx-web/java/#_using_vert_x_web)
+para construção de uma aplicação Web com handlers assíncronos:
+```java
+Vertx vertx = Vertx.vertx();
+Router router = Router.router(vertx);
+
+router.route("/search/city").handler(ctx -> {
+   HttpServerRequest req = ctx.request();
+   HttpServerResponse resp = ctx.response();
+   resp.putHeader("content-type", "text/plain");
+   weather
+         .search(req.getParam("name"))
+         .subscribe(location -> resp.write(...);
+});
+router.route("/weather/:lat/:log").handler(ctx -> {
+   ...
+});
+
+vertx
+      .createHttpServer()
+      .requestHandler(router)
+      .listen(3000);
+```
