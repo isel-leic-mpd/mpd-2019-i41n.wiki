@@ -38,6 +38,9 @@
 * _29-05-2019_ - Aula 36 - Trabalho 3 laboratório
 * _29-05-2019_ - Aula 37 - Trabalho 3 laboratório
 * _30-05-2019_ - [Aula 38 - Aplicação Web; Async Handlers; VertX](#aula-38)
+* _04-06-2019_ - Aula 39 - Trabalho 3 laboratório
+* _04-06-2019_ - Aula 40 - Trabalho 3 laboratório
+
 
 ## <a name="aula-01">Aula 01 - Apresentação e Padrões de Desenho</a>
 _19-02-2019_
